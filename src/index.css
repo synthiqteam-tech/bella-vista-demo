@@ -1,0 +1,439 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-brand: #ea580c;
+  --color-brand-dark: #c2410c;
+  --color-brand-light: #fff7ed;
+  --color-amber: #f59e0b;
+  --color-amber-light: #fef3c7;
+  --color-terracotta: #b45309;
+  --color-warm-red: #dc2626;
+
+  /* Unified warm surface palette */
+  --color-cream: #fffbf5;
+  --color-linen: #fef8f0;
+  --color-ivory: #fef6eb;
+  --color-sand: #fdecd8;
+  --color-peach: #ffedd5;
+  --color-blush: #f5ebe3;
+  --color-warm-mist: #faf3ec;
+
+  /* Deep warm tones (reservation / footer) */
+  --color-espresso: #3d2a22;
+  --color-walnut: #4a3228;
+  --color-cocoa: #5c3d32;
+
+  --color-stone-warm: #292524;
+
+  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-scale-in: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-cream);
+}
+
+/* ── Unified page canvas ── */
+.page-canvas {
+  background: linear-gradient(
+    180deg,
+    var(--color-cream) 0%,
+    var(--color-linen) 100%
+  );
+  color: var(--color-stone-warm);
+}
+
+/* ── Flowing sections ── */
+.section-flow {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Soft top fade — blends with the section above */
+.section-flow .blend-top {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 0;
+  height: 7rem;
+}
+
+/* Soft bottom fade — hands off to the section below */
+.section-flow .blend-bottom {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 0;
+  height: 7rem;
+}
+
+/* Ambient glow that bleeds across section boundaries */
+.section-flow .flow-glow {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  border-radius: 9999px;
+  filter: blur(90px);
+}
+
+.section-flow .flow-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Section tone: Hero */
+.tone-hero {
+  background: linear-gradient(
+    175deg,
+    var(--color-cream) 0%,
+    var(--color-peach) 45%,
+    var(--color-linen) 100%
+  );
+}
+.tone-hero .blend-top {
+  background: linear-gradient(to bottom, var(--color-cream), transparent);
+}
+.tone-hero .blend-bottom {
+  background: linear-gradient(to top, var(--color-linen), transparent);
+}
+
+/* Section tone: Menu */
+.tone-menu {
+  background: linear-gradient(
+    180deg,
+    var(--color-linen) 0%,
+    var(--color-ivory) 50%,
+    var(--color-sand) 100%
+  );
+}
+.tone-menu .blend-top {
+  background: linear-gradient(to bottom, var(--color-linen), transparent);
+}
+.tone-menu .blend-bottom {
+  background: linear-gradient(to top, var(--color-sand), transparent);
+}
+
+/* Section tone: About */
+.tone-about {
+  background: linear-gradient(
+    180deg,
+    var(--color-sand) 0%,
+    var(--color-peach) 40%,
+    var(--color-brand-light) 100%
+  );
+}
+.tone-about .blend-top {
+  background: linear-gradient(to bottom, var(--color-sand), transparent);
+}
+.tone-about .blend-bottom {
+  background: linear-gradient(to top, var(--color-brand-light), transparent);
+}
+
+/* Section tone: Atmosphere */
+.tone-atmosphere {
+  background: linear-gradient(
+    180deg,
+    var(--color-brand-light) 0%,
+    var(--color-amber-light) 35%,
+    var(--color-sand) 100%
+  );
+}
+.tone-atmosphere .blend-top {
+  background: linear-gradient(to bottom, var(--color-brand-light), transparent);
+}
+.tone-atmosphere .blend-bottom {
+  background: linear-gradient(to top, var(--color-sand), transparent);
+}
+
+/* Section tone: Reservation — gradual warm descent into espresso */
+.tone-reservation {
+  background: linear-gradient(
+    180deg,
+    var(--color-sand) 0%,
+    #d4a574 8%,
+    #8b5e4a 18%,
+    var(--color-walnut) 32%,
+    var(--color-espresso) 55%,
+    #352218 100%
+  );
+}
+.tone-reservation .blend-top {
+  background: linear-gradient(
+    to bottom,
+    var(--color-sand) 0%,
+    rgba(253, 236, 216, 0.6) 30%,
+    transparent 100%
+  );
+  height: 9rem;
+}
+.tone-reservation .blend-bottom {
+  background: linear-gradient(
+    to top,
+    var(--color-blush) 0%,
+    rgba(245, 235, 227, 0.5) 40%,
+    transparent 100%
+  );
+  height: 9rem;
+}
+
+/* Section tone: Reviews — warm lift out of dark */
+.tone-reviews {
+  background: linear-gradient(
+    180deg,
+    var(--color-blush) 0%,
+    var(--color-linen) 35%,
+    var(--color-ivory) 70%,
+    var(--color-sand) 100%
+  );
+}
+.tone-reviews .blend-top {
+  background: linear-gradient(to bottom, var(--color-blush), transparent);
+  height: 9rem;
+}
+.tone-reviews .blend-bottom {
+  background: linear-gradient(to top, var(--color-sand), transparent);
+}
+
+/* Section tone: Contact */
+.tone-contact {
+  background: linear-gradient(
+    180deg,
+    var(--color-sand) 0%,
+    var(--color-cream) 45%,
+    var(--color-peach) 100%
+  );
+}
+.tone-contact .blend-top {
+  background: linear-gradient(to bottom, var(--color-sand), transparent);
+}
+.tone-contact .blend-bottom {
+  background: linear-gradient(to top, var(--color-peach), transparent);
+}
+
+/* Section tone: Synthiq CTA */
+.tone-cta {
+  background: linear-gradient(
+    90deg,
+    var(--color-peach) 0%,
+    var(--color-linen) 50%,
+    var(--color-amber-light) 100%
+  );
+}
+.tone-cta .blend-top {
+  background: linear-gradient(to bottom, var(--color-peach), transparent);
+}
+.tone-cta .blend-bottom {
+  background: linear-gradient(to top, var(--color-linen), transparent);
+}
+
+/* Section tone: Footer — gentle descent into deep warm */
+.tone-footer {
+  background: linear-gradient(
+    180deg,
+    var(--color-linen) 0%,
+    #e8d5c4 12%,
+    var(--color-walnut) 28%,
+    var(--color-espresso) 100%
+  );
+}
+
+/* ── Surfaces (no pure white) ── */
+.surface-card {
+  background: rgba(254, 248, 240, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.surface-card-solid {
+  background: var(--color-linen);
+}
+
+.surface-glass {
+  background: rgba(254, 246, 235, 0.75);
+  backdrop-filter: blur(16px);
+}
+
+/* Scroll reveal — keep content readable; animate in on scroll */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 1;
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal {
+  transform: translateY(24px);
+}
+
+.reveal-left {
+  transform: translateX(-32px);
+}
+
+.reveal-right {
+  transform: translateX(32px);
+}
+
+.reveal-scale {
+  transform: scale(0.97);
+}
+
+.reveal.revealed,
+.reveal-left.revealed,
+.reveal-right.revealed,
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, #ea580c 0%, #f59e0b 45%, #dc2626 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  box-shadow:
+    0 4px 14px rgba(234, 88, 12, 0.4),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 24px rgba(234, 88, 12, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.card-premium {
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-premium:hover {
+  transform: translateY(-10px) rotate(-0.5deg);
+  box-shadow:
+    0 24px 48px rgba(234, 88, 12, 0.15),
+    0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.glow-orb {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+}
